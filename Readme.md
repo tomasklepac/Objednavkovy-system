@@ -18,9 +18,9 @@
 
 ## API (REST-like)
 - Entrypoint: `public/api.php?action=...`
-  - `action=products` (GET) — product list; filter `supplier_id`; detail via `id`.
-  - `action=orders` (GET) — requires login; returns orders by role (admin all, supplier own items, customer own orders).
-  - `action=orders&id=XYZ` (GET) — order detail; same role restrictions; JSON `success`/`order` or `error` with HTTP 401/403/404/500.
+  - `action=products` (GET) - product list; filter `supplier_id`; detail via `id`.
+  - `action=orders` (GET) - requires login; returns orders by role (admin all, supplier own items, customer own orders).
+  - `action=orders&id=XYZ` (GET) - order detail; same role restrictions; JSON `success`/`order` or `error` with HTTP 401/403/404/500.
 - Responses are JSON. No POST/PUT/DELETE (read-only, not full CRUD REST).
 
 ## Structure (main folders/files)
@@ -51,7 +51,7 @@ sql/objednavkovy_system.sql
 - Customer: `customer@local.test` / `Customer123!`
 
 ## Deployment
-- PHP/MySQL app — GitHub Pages cannot run PHP (static only). For production use PHP hosting or your own server (Apache/Nginx+PHP+MySQL). GitHub can serve as remote repo/deploy scripts, but the app itself must run on a PHP backend.
+- PHP/MySQL app - GitHub Pages cannot run PHP (static only). For production use PHP hosting or your own server (Apache/Nginx+PHP+MySQL). GitHub can serve as remote repo/deploy scripts, but the app itself must run on a PHP backend.
 
 ## Author
-Tomas Klepac, FAV ZCU — KIV/WEB
+Tomas Klepac, FAV ZCU - KIV/WEB
