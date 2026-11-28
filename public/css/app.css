@@ -81,7 +81,7 @@ main {
     transform: translateY(-2px);
 }
 
-/* Table responsive - správné horizontální scrollování */
+/* Responsive table - proper horizontal scrolling */
 .table-responsive {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;

@@ -1,0 +1,4 @@
+# Deny web access to dotfiles such as .env and .gitignore
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

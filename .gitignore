@@ -2,17 +2,20 @@
 .idea/
 *.iml
 
-# Systémové
+# System files
 .DS_Store
 Thumbs.db
 
-# Vendor / externí knihovny (kdybys přidával Composer/NPM)
+# Vendor / external libraries (Composer/NPM)
 vendor/
 node_modules/
 
 # Uploads
 /public/uploads/
 
-# Logy a cache
+# Logs and cache
 *.log
 /cache/
+
+# Environment (local credentials)
+.env

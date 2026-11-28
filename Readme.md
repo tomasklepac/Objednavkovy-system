@@ -2,7 +2,7 @@
 
 ## Overview
 - PHP 8 without a framework, MVC + PSR-4 autoloading (`app/autoload.php`).
-- MySQL/MariaDB via PDO (`config/Database.php`).
+- MySQL/MariaDB via PDO (`config/Database.php`, credentials in `.env`).
 - Frontend: Bootstrap 5 (CDN), Font Awesome icons, custom theme in `public/css/app.css`.
 - No AJAX/Twig: classic PHP templates in `app/Views`, minimal JS (hamburger/sidebar) + Bootstrap bundle.
 
@@ -43,7 +43,7 @@ sql/objednavkovy_system.sql
 ## Install & run (local)
 1) Clone the repo into your webroot (e.g. `htdocs/objednavkovy-system`).  
 2) Create DB and import `sql/objednavkovy_system.sql`.  
-3) Set DB creds in `config/Database.php` (host, dbname, user, pass).  
+3) Copy `.env.example` to `.env` and set the DB credentials (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`). Without `.env` the app uses the XAMPP defaults (`root`, empty password).  
 4) Open `http://localhost/objednavkovy-system/public/index.php`.  
 5) API smoke test: `http://localhost/objednavkovy-system/public/api.php?action=products` (products), `...?action=orders` (after login).
 

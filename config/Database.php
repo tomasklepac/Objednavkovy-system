@@ -21,12 +21,15 @@ class Database {
      * Connects to the database and stores the PDO object.
      */
     private function __construct() {
-        // Database credentials
-        $host    = "127.0.0.1";           // database server
-        $db      = "objednavkovy_system"; // database name
-        $user    = "root";                // default user in XAMPP
-        $pass    = "";                    // password (empty by default)
-        $charset = "utf8mb4";             // proper encoding for Czech and emoji
+        // Database credentials are read from the .env file in the project root.
+        // Defaults match a local XAMPP installation.
+        $env = self::loadEnv(dirname(__DIR__) . '/.env');
+
+        $host    = $env['DB_HOST'] ?? '127.0.0.1';           // database server
+        $db      = $env['DB_NAME'] ?? 'objednavkovy_system'; // database name
+        $user    = $env['DB_USER'] ?? 'root';                // database user
+        $pass    = $env['DB_PASS'] ?? '';                    // database password
+        $charset = $env['DB_CHARSET'] ?? 'utf8mb4';          // proper encoding for Czech and emoji
 
         // DSN = Data Source Name (string for PDO)
         $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
@@ -44,6 +47,35 @@ class Database {
         
         // Set character set for the connection
         $this->pdo->exec("SET NAMES utf8mb4");
+    }
+
+    /**
+     * Reads KEY=VALUE pairs from a .env file.
+     * Empty lines and lines starting with # are ignored.
+     * Returns an empty array if the file does not exist.
+     *
+     * @param string $path
+     * @return array
+     */
+    private static function loadEnv($path) {
+        $values = [];
+        if (!is_readable($path)) {
+            return $values;
+        }
+        foreach (file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+            $line = trim($line);
+            if ($line === '' || $line[0] === '#' || strpos($line, '=') === false) {
+                continue;
+            }
+            [$key, $value] = explode('=', $line, 2);
+            $value = trim($value);
+            // Remove optional surrounding quotes
+            if (strlen($value) >= 2 && ($value[0] === '"' || $value[0] === "'") && substr($value, -1) === $value[0]) {
+                $value = substr($value, 1, -1);
+            }
+            $values[trim($key)] = $value;
+        }
+        return $values;
     }
 
     /**
